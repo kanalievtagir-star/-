@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Торжествоға шақыру — Гүлжанар Маратовна</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+        :root {
+            --bg-color: #FAF6F0;
+            --primary-color: #6b1d2f; /* Deep Burgundy */
+            --primary-light: #8a2a3f;
+            --gold-color: #C5A059;    /* Elegant Gold */
+            --gold-light: #dfc28d;
+            --text-color: #2c2c2c;
+            --text-muted: #666666;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --border-color: rgba(197, 160, 89, 0.3);
+            --shadow: 0 10px 30px rgba(107, 29, 47, 0.05);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        .ornament {
+            text-align: center;
+            margin: 20px auto;
+            color: var(--gold-color);
+            font-size: 24px;
+            letter-spacing: 5px;
+        }
+
+        .ornament::before, .ornament::after {
+            content: " ✦ ";
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(107, 29, 47, 0.1);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--gold-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .hero-title {
+            font-size: 28px;
+            line-height: 1.4;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-name {
+            font-size: 38px;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            padding: 10px 0;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(197, 160, 89, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold-color);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .detail-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .countdown-item {
+            text-align: center;
+        }
+
+        .countdown-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .input-text, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            color: var(--text-color);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .input-text:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(107, 29, 47, 0.1);
+            background: #fff;
+        }
+
+        .attendance-toggle {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .toggle-option {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .toggle-option input {
+            display: none;
+        }
+
+        .toggle-option span {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .toggle-option.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+
+        .toggle-option.active span {
+            color: white;
+        }
+
+        .btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 16px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(107, 29, 47, 0.2);
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(107, 29, 47, 0.35);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(197, 160, 89, 0.1);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--border-color);
+            margin-top: 15px;
+            transition: var(--transition);
+        }
+
+        .btn-map:hover {
+            background: var(--gold-color);
+            color: white;
+            border-color: var(--gold-color);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        .success-message {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: var(--gold-color);
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+            .hero-title {
+                font-size: 24px;
+            }
+            .hero-name {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="card hero animated">
+            <div class="hero-subtitle">
+                Құрметті ағайын-туыс, бауырлар, нағашы-жиен, бөлелер, құда-жекжат, дос-жарандар, көршілер және әріптестер!
+            </div>
+            <div class="ornament"></div>
+            <h1 class="hero-title">
+                Сіздерді Гүлжанардың зейнетке шығуына байланысты салтанатты ақ дастарханымыздың қадірлі қонағы болуға шақырамыз!
+                <span class="hero-name">Гүлжанар Маратовна</span>
+            </h1>
+            <p class="hero-desc">Өмірдің жаңа белесі басталатын осы ерекше де қуанышты сәтті бізбен бірге бөлісіңіздер!</p>
+        </header>
+
+        <section class="card animated delay-1">
+            <h2 style="text-align: center; margin-bottom: 20px;">Той мәліметтері</h2>
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fa-regular fa-calendar-days"></i>
+                    </div>
+                    <div>
+                        <div class="detail-title">Күні</div>
+                        <div class="detail-value" id="event-date-text">17 тамыз 2026 жыл</div>
+                    </div>
+                </div>
+                
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div>
+                        <div class="detail-title">Уақыты</div>
+                        <div class="detail-value">18:00 (Қонақтардың жиналуы)</div>
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <div class="detail-title">Мекен-жайы</div>
+                        <div class="detail-value">"Aziza Grant Hall" рестораны</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="https://yandex.ru/maps/?text=Aziza+Grant+Hall" target="_blank" class="btn-map" id="map-link">
+                    <i class="fa-solid fa-location-arrow"></i> Картадан маршрутты қарау
+                </a>
+            </div>
+        </section>
+
+        <section class="card animated delay-2" style="text-align: center;">
+            <h3 style="margin-bottom: 20px; font-size: 18px; letter-spacing: 1px; text-transform: uppercase;">Тойға дейін қалды</h3>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">күн</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">сағат</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">минут</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="card animated delay-3" id="rsvp-section">
+            <h2 style="text-align: center; margin-bottom: 15px;">Тойға келетініңізді растау</h2>
+            <p style="text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 25px;">
+                Дайындық жұмыстарын жоғары деңгейде ұйымдастыру үшін, өтініш, 10 тамызға дейін жауап беруіңізді сұраймыз.
+            </p>
+
+            <form id="rsvp-form">
+                <div class="form-group">
+                    <label for="guest-name">Аты-жөніңіз</label>
+                    <input type="text" id="guest-name" name="name" class="input-text" placeholder="Есіміңізді енгізіңіз" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Торжествоға келуді жоспарлайсыз ба?</label>
+                    <div class="attendance-toggle">
+                        <div class="toggle-option active" id="option-yes" onclick="setAttendance(true)">
+                            <input type="radio" id="attend-yes" name="attending" value="yes" checked>
+                            <span><i class="fa-regular fa-circle-check"></i> Иә, барамын</span>
+                        </div>
+                        <div class="toggle-option" id="option-no" onclick="setAttendance(false)">
+                            <input type="radio" id="attend-no" name="attending" value="no">
+                            <span><i class="fa-regular fa-circle-xmark"></i> Бара алмаймын</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="guests-count-group">
+                    <label for="guests-count">Қонақтар саны (өзіңізді қосқанда)</label>
+                    <select id="guests-count" name="guestsCount">
+                        <option value="1" selected>1 адам</option>
+                        <option value="2">2 адам</option>
+                        <option value="3">3 адам</option>
+                        <option value="4">4 адам</option>
+                        <option value="5">5 адам</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="guest-wish">Ақ тілегіңіз (міндетті емес)</label>
+                    <textarea id="guest-wish" name="wish" rows="3" placeholder="Гүлжанар Маратовнаға ақ тілегіңізді жазыңыз..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="submit-btn">Жауапты жіберу</button>
+            </form>
+
+            <div id="success-block" class="success-message" style="display: none;">
+                <div class="success-icon"><i class="fa-regular fa-circle-check"></i></div>
+                <h2>Жауабыңызға рақмет!</h2>
+                <p id="success-text" style="color: var(--text-muted); margin-top: 10px;">Сіздің жауабыңыз сәтті сақталды.</p>
+                <button onclick="resetForm()" class="btn btn-secondary" style="margin-top: 20px; width: auto; padding: 10px 25px;">Қайта жіберу</button>
+            </div>
+        </section>
+
+        <footer style="text-align: center; margin: 40px 0; font-size: 12px; color: var(--text-muted);">
+            <p>© 2026 Барлық құқықтар қорғалған</p>
+            <p style="margin-top: 10px;">
+                <a href="admin.html" style="color: var(--gold-color); text-decoration: none; font-weight: 500;">
+                    <i class="fa-solid fa-lock"></i> Әкімшілік панелі
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const TARGET_DATE = new Date(2026, 7, 17, 18, 0, 0).getTime(); // 17 тамыз 2026
+        let googleScriptUrl = "https://script.google.com/macros/s/AKfycbwhBzqjPb0hwbHmtk5iPeU3YocTJ5--osBicxzICH1d-4I7NxIO1yOIdkSYRvRBVjFH/exec";
+
+        // Safe storage helpers
+        function dbGetLocal(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function dbSetLocal(key, val) {
+            try { localStorage.setItem(key, val); return true; } catch (e) { return false; }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            googleScriptUrl = dbGetLocal("google_script_url") || "";
+
+            // Initialize Countdown
+            updateCountdown();
+            setInterval(updateCountdown, 60000);
+
+            // Initialize Form
+            const rsvpForm = document.getElementById("rsvp-form");
+            if (rsvpForm) {
+                rsvpForm.addEventListener("submit", handleRSVPSubmit);
+            }
+        });
+
+        // Countdown Timer Logic
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = TARGET_DATE - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+        }
+
+        // Attendance Option Toggle
+        function setAttendance(isAttending) {
+            const optYes = document.getElementById("option-yes");
+            const optNo = document.getElementById("option-no");
+            const radioYes = document.getElementById("attend-yes");
+            const radioNo = document.getElementById("attend-no");
+            const guestsGroup = document.getElementById("guests-count-group");
+
+            if (isAttending) {
+                optYes.classList.add("active");
+                optNo.classList.remove("active");
+                radioYes.checked = true;
+                radioNo.checked = false;
+                guestsGroup.style.display = "block";
+            } else {
+                optNo.classList.add("active");
+                optYes.classList.remove("active");
+                radioNo.checked = true;
+                radioYes.checked = false;
+                guestsGroup.style.display = "none";
+            }
+        }
+
+        // RSVP Form Submit handler
+        async function handleRSVPSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = document.getElementById("submit-btn");
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Жіберілуде...";
+
+            // Радио-батырманың мәнін тура тексеру
+            const radioYes = document.getElementById("attend-yes");
+            const isAttending = radioYes.checked; 
+
+            const formData = new FormData(form);
+            const guestData = {
+                name: formData.get("name").trim(),
+                attending: isAttending ? "Иә" : "Жоқ",
+                guestsCount: isAttending ? parseInt(formData.get("guestsCount")) : 0,
+                wish: formData.get("wish").trim() || "-",
+                date: new Date().toLocaleString("kk-KZ")
+            };
+
+            if (googleScriptUrl) {
+                try {
+                    await fetch(googleScriptUrl, {
+                        method: "POST",
+                        mode: "no-cors",
+                        headers: {
+                            "Content-Type": "text/plain",
+                        },
+                        body: JSON.stringify(guestData)
+                    });
+                    showSuccess(isAttending);
+                } catch (error) {
+                    console.error("Fetch error:", error);
+                    alert("Google кестеге жіберу қатесі. Жауап браузерде сақталды.");
+                    saveToLocalStorage(guestData);
+                    showSuccess(isAttending);
+                }
+            } else {
+                saveToLocalStorage(guestData);
+                setTimeout(() => {
+                    showSuccess(isAttending);
+                }, 700);
+            }
+        }
+
+        function saveToLocalStorage(data) {
+            try {
+                let rsvps = [];
+                const stored = dbGetLocal("rsvps");
+                if (stored) {
+                    rsvps = JSON.parse(stored);
+                }
+                if (!Array.isArray(rsvps)) rsvps = [];
+                rsvps.push(data);
+                dbSetLocal("rsvps", JSON.stringify(rsvps));
+            } catch (e) {
+                console.error("Local save error:", e);
+            }
+        }
+
+        function showSuccess(willAttend) {
+            document.getElementById("rsvp-form").style.display = "none";
+            const successBlock = document.getElementById("success-block");
+            const successText = document.getElementById("success-text");
+            
+            successBlock.style.display = "block";
+            if (willAttend) {
+                successText.innerText = "Қуанышымызды бөлісуге келетініңізге өте қуаныштымыз! Тойдан қалмаңыздар!";
+            } else {
+                successText.innerText = "Жауабыңызға рақмет. Бізбен бірге бола алмайтыныңызға өкініштімыз.";
+            }
+        }
+
+        function resetForm() {
+            document.getElementById("rsvp-form").reset();
+            setAttendance(true);
+            document.getElementById("rsvp-form").style.display = "block";
+            document.getElementById("success-block").style.display = "none";
+            
+            const submitBtn = document.getElementById("submit-btn");
+            submitBtn.disabled = false;
+            submitBtn.innerText = "Жауапты жіберу";
+        }
+    </script>
+</body>
+</html>
